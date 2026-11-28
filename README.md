@@ -1,7 +1,8 @@
-# esp32-freertos-industrial-monitor
 Industrial Monitoring Node — ESP32 + FreeRTOS
 A protection and monitoring node like the ones used in industrial panels. It measures load current and temperature, trips a relay on a fault, and reports over UART and MQTT. Built on ESP32 with FreeRTOS and simulated in Wokwi.
-Live simulation: (https://wokwi.com/projects/481949105257956353)
+Live simulation: <https://wokwi.com/projects/481949105257956353>
+![Over-current trip: relay de-energised, alarm LED on, OLED shows TRIPPED](overcurrent-trip.png)
+Over-current trip: the filtered current (8.76 A) exceeded the 8 A limit, the relay de-energised and the alarm LED turned on.
 Features
 Current sampling every 100 ms with an 8-sample moving-average filter. A potentiometer on the ADC stands in for the current sensor (0–10 A).
 Temperature and humidity from a DHT22 every 2 s.
@@ -55,6 +56,9 @@ Test cases
 6	Click the DHT22 and set temp to 70 °C	`[TRIP] OVERTEMP`
 7	`set ilimit 8` then pot to 60%	No trip
 8	Publish `reset` or `status` to the cmd topic from an MQTT client	Command runs remotely
+All eight test cases passed in simulation.
+![Normal operation and reset logic](running-reset-logic.png)
+Back to RUNNING after an over-temperature trip. Resets were refused while the sensor was still hot and accepted once it cooled. The `status` line confirms the new 8 A limit and that MQTT is up.
 To watch telemetry, open any MQTT web client connected to `broker.hivemq.com` and subscribe to `rakshana-imn/telemetry`.
 Possible extensions
 Modbus-style register map with CRC-16 over UART
